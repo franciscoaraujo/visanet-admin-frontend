@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   VisaNet Console: Material Design 3, tema claro com a paleta da Visa
+   - Azul Visa clássico #1A1F71 (primary)
+   - Azul Visa atual   #1434CB (secondary)
+   - Dourado Visa       #F7B600 (destaque: gold)
+   Os tokens --md-sys-* são lidos pelos componentes do Material Web (<md-*>);
+   o bloco @theme expõe os mesmos tokens como classes do Tailwind
+   (bg-primary, text-on-surface, border-outline-variant, ...).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Primary: azul Visa clássico */
+  --md-sys-color-primary: #1a1f71;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #e0e2ff;
+  --md-sys-color-on-primary-container: #0e1252;
+
+  /* Secondary: azul Visa atual */
+  --md-sys-color-secondary: #1434cb;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #dde3ff;
+  --md-sys-color-on-secondary-container: #001257;
+
+  /* Tertiary: dourado Visa (tom escuro para texto; o dourado da marca fica em --app-gold) */
+  --md-sys-color-tertiary: #7a5900;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #ffe08f;
+  --md-sys-color-on-tertiary-container: #261a00;
+
+  /* Error */
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #410002;
+
+  /* Superfícies: branco e cinza-azulado */
+  --md-sys-color-background: #f6f7fc;
+  --md-sys-color-on-background: #1a1b22;
+  --md-sys-color-surface: #f6f7fc;
+  --md-sys-color-surface-dim: #d9dae3;
+  --md-sys-color-surface-bright: #ffffff;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f0f2fa;
+  --md-sys-color-surface-container: #eaedf6;
+  --md-sys-color-surface-container-high: #e4e7f1;
+  --md-sys-color-surface-container-highest: #dee1ec;
+  --md-sys-color-on-surface: #1a1b22;
+  --md-sys-color-on-surface-variant: #454652;
+  --md-sys-color-outline: #767684;
+  --md-sys-color-outline-variant: #c6c6d6;
+  --md-sys-color-inverse-surface: #2f3038;
+  --md-sys-color-inverse-on-surface: #f1f0fa;
+  --md-sys-color-inverse-primary: #bcc2ff;
+  --md-sys-color-scrim: #0e1252;
+  --md-sys-color-shadow: #000000;
+
+  /* Estados (não existem no M3; seguem a mesma lógica de cor + container) */
+  --app-success: #146c2e;
+  --app-success-container: #d7f5dd;
+  --app-on-success-container: #0b3a18;
+  --app-warning: #8a5a00;
+  --app-warning-container: #fff0c7;
+  --app-on-warning-container: #3d2800;
+  --app-info: #1434cb;
+  --app-info-container: #dde3ff;
+  --app-on-info-container: #001257;
+  --app-gold: #f7b600;
+
+  /* Tipografia */
+  --md-ref-typeface-brand: var(--font-sans), "Roboto", system-ui, sans-serif;
+  --md-ref-typeface-plain: var(--font-sans), "Roboto", system-ui, sans-serif;
+  --md-sys-typescale-body-font: var(--font-sans), "Roboto", system-ui, sans-serif;
+
+  /* Formas */
+  --md-filled-button-container-shape: 9999px;
+  --md-outlined-button-container-shape: 9999px;
+  --md-text-button-container-shape: 9999px;
+  --md-filled-tonal-button-container-shape: 9999px;
+  --md-outlined-text-field-container-shape: 8px;
+  --md-outlined-select-text-field-container-shape: 8px;
+  --md-dialog-container-color: var(--md-sys-color-surface-container-lowest);
+  --md-dialog-headline-color: var(--md-sys-color-on-surface);
+  --md-dialog-supporting-text-color: var(--md-sys-color-on-surface-variant);
+}
+
+@theme inline {
+  --font-sans: var(--font-roboto), "Roboto", system-ui, sans-serif;
+  --font-mono: var(--font-roboto-mono), "Roboto Mono", ui-monospace, monospace;
+
+  --color-primary: var(--md-sys-color-primary);
+  --color-on-primary: var(--md-sys-color-on-primary);
+  --color-primary-container: var(--md-sys-color-primary-container);
+  --color-on-primary-container: var(--md-sys-color-on-primary-container);
+  --color-secondary: var(--md-sys-color-secondary);
+  --color-on-secondary: var(--md-sys-color-on-secondary);
+  --color-secondary-container: var(--md-sys-color-secondary-container);
+  --color-on-secondary-container: var(--md-sys-color-on-secondary-container);
+  --color-tertiary: var(--md-sys-color-tertiary);
+  --color-on-tertiary: var(--md-sys-color-on-tertiary);
+  --color-tertiary-container: var(--md-sys-color-tertiary-container);
+  --color-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
+  --color-error: var(--md-sys-color-error);
+  --color-on-error: var(--md-sys-color-on-error);
+  --color-error-container: var(--md-sys-color-error-container);
+  --color-on-error-container: var(--md-sys-color-on-error-container);
+
+  --color-surface: var(--md-sys-color-surface);
+  --color-surface-dim: var(--md-sys-color-surface-dim);
+  --color-surface-bright: var(--md-sys-color-surface-bright);
+  --color-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
+  --color-surface-container-low: var(--md-sys-color-surface-container-low);
+  --color-surface-container: var(--md-sys-color-surface-container);
+  --color-surface-container-high: var(--md-sys-color-surface-container-high);
+  --color-surface-container-highest: var(--md-sys-color-surface-container-highest);
+  --color-on-surface: var(--md-sys-color-on-surface);
+  --color-on-surface-variant: var(--md-sys-color-on-surface-variant);
+  --color-outline: var(--md-sys-color-outline);
+  --color-outline-variant: var(--md-sys-color-outline-variant);
+  --color-scrim: var(--md-sys-color-scrim);
+
+  --color-success: var(--app-success);
+  --color-success-container: var(--app-success-container);
+  --color-on-success-container: var(--app-on-success-container);
+  --color-warning: var(--app-warning);
+  --color-warning-container: var(--app-warning-container);
+  --color-on-warning-container: var(--app-on-warning-container);
+  --color-info: var(--app-info);
+  --color-info-container: var(--app-info-container);
+  --color-gold: var(--app-gold);
+}
+
+/* Base */
+body {
+  background-color: var(--md-sys-color-background);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--font-roboto), "Roboto", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.font-mono-tech {
+  font-family: var(--font-roboto-mono), "Roboto Mono", ui-monospace, monospace;
+}
+
+/* Material Symbols para <md-icon> */
+md-icon {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+md-icon.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Cartões M3: elevado (branco com sombra leve) e tonal */
+.m3-card {
+  background-color: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(14, 18, 82, 0.06), 0 1px 3px 1px rgba(14, 18, 82, 0.04);
+}
+.m3-card-tonal {
+  background-color: var(--md-sys-color-surface-container-low);
+  border-radius: 16px;
+}
+
+/* Campos nativos (inputs/selects/textarea) no estilo "outlined" do M3. Na camada base: classes do Tailwind
+   num campo específico continuam valendo. */
+@layer base {
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    background-color: var(--md-sys-color-surface-container-lowest);
+    border-color: var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface);
+  }
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--md-sys-color-secondary);
+    outline: 2px solid color-mix(in srgb, var(--md-sys-color-secondary) 25%, transparent);
+    outline-offset: 0;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--md-sys-color-outline);
+  }
+  input[type="range"] {
+    accent-color: var(--md-sys-color-secondary);
+  }
+}
+
+/* Faixa da marca: azul Visa → dourado */
+.visa-stripe {
+  background: linear-gradient(90deg, var(--md-sys-color-primary) 0%, var(--md-sys-color-secondary) 70%, var(--app-gold) 100%);
+}
+
+/* Barras de rolagem discretas */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--md-sys-color-outline-variant);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--md-sys-color-outline);
+}
